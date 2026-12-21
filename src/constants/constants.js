@@ -3,7 +3,8 @@
 import "dotenv/config";
 
 export const GROQ_API_KEY = process.env.GROQ_API_KEY;
-export const GROQ_LLM_MODEL = process.env.GROQ_LLM_MODEL;
+export const PRIMARY_GROQ_LLM_MODEL = process.env.PRIMARY_GROQ_LLM_MODEL;
+export const SECONDARY_GROQ_LLM_MODEL = process.env.SECONDARY_GROQ_LLM_MODEL;
 export const PINECONE_API_KEY = process.env.PINECONE_API_KEY;
 export const PINECONE_INDEX_NAME = process.env.PINECONE_INDEX_NAME;
 export const PINECONE_EMBEDEDDING_MODEL =
