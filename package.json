@@ -6,7 +6,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "store": "node store.js"
+    "store": "node store.js",
+    "retriever": "node retriever.js"
   },
   "dependencies": {
     "@langchain/classic": "^1.0.63",
