@@ -9,6 +9,7 @@ import { databaseQuery } from "./src/database/databasequery.js";
 import { createPrompt } from "./src/prompt/LLMPrompt.js";
 import { initModel } from "./src/configs/model.init.js";
 import { StringOutputParser } from "@langchain/core/output_parsers";
+import { retry } from "./src/utils/retry.js";
 
 async function retriever() {
   console.log("Please type exit or clear from exit the application\n\n");
@@ -84,10 +85,15 @@ async function retriever() {
           .map((vector) => vector.metadata.text)
           .join("\n\n");
 
-        const stream = await chain.stream({
-          context,
-          question: query,
-        });
+        const stream = await retry(
+          () =>
+            chain.stream({
+              context,
+              question: query,
+            }),
+          3,
+          1000
+        );
         console.log("AI:");
         for await (const chunk of stream) {
           process.stdout.write(chunk);
